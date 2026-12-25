@@ -52,9 +52,7 @@
     sheet: $("sheet"),
     sheetBody: $("sheetBody"),
     sheetBackdrop: $("sheetBackdrop"),
-    toast: $("toast"),
-    btnShareFooter: $("btnShareFooter"),
-    btnCopyFooter: $("btnCopyFooter")
+    toast: $("toast")
   };
 
   /* ───────── helpers ───────── */
@@ -598,50 +596,6 @@
     toast(on ? "다녀온 곳으로 체크했어요 ✓" : "체크를 해제했어요");
   }
 
-  /* ───────── share ───────── */
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
-    }
-    return Promise.resolve(legacyCopy(text));
-  }
-  function legacyCopy(text) {
-    try {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.top = "-1000px";
-      document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      var ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      return ok;
-    } catch (e) { return false; }
-  }
-  function copyShareLink() {
-    var url = shareUrl();
-    copyText(url).then(function (ok) {
-      toast(ok ? "공유 링크를 복사했어요!" : "링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.");
-    });
-  }
-  function shareMap() {
-    var url = shareUrl();
-    if (navigator.share) {
-      navigator.share({
-        title: META.title,
-        text: "이번 주말 어디 가지? 36개월 미만 아기 무료입장 가능한 전국 지도",
-        url: url
-      }).catch(function (err) {
-        if (err && err.name === "AbortError") return;
-        copyShareLink();
-      });
-      return;
-    }
-    copyShareLink();
-  }
-
   /* ───────── events ───────── */
   function bindEvents() {
     els.searchInput.addEventListener("input", function () {
@@ -690,9 +644,6 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeSheet();
     });
-
-    if (els.btnCopyFooter) els.btnCopyFooter.addEventListener("click", copyShareLink);
-    if (els.btnShareFooter) els.btnShareFooter.addEventListener("click", shareMap);
 
     // 화면 폭이 바뀌면(데스크톱↔모바일) 배경/포커스 정리
     window.addEventListener("resize", function () {
