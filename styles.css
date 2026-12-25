@@ -573,6 +573,43 @@ footer {
 .btn-ghost:hover { border-color: var(--rose); }
 .btn-solid { background: var(--mo); color: #fff; }
 .btn-solid:hover { background: #5c4447; }
+/* 저작권·무단 복사 경고 */
+.copyright {
+  margin: 0;
+  padding: 12px 14px 13px 15px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--rose);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fffdfb 0%, #fbf3ee 100%);
+  box-shadow: var(--shadow-sm);
+}
+.copyright-mark {
+  margin: 0 0 5px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -.005em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.copyright-name { color: var(--rose-deep); }
+.copyright-text {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.copyright-text b { font-weight: 700; color: var(--ink-soft); }
+.copyright-link {
+  display: inline-block;
+  margin: 8px 0 0;
+  padding: 2px 9px 3px;
+  border-radius: 999px;
+  background: var(--rose-soft);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--rose-deep);
+}
 .footer-note { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
 .footer-note a { color: var(--ink-soft); }
 
@@ -897,6 +934,7 @@ body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .footer-in { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 18px 28px; }
   .disclaimer { flex: 1 1 100%; }
   .footer-actions { flex: 1 1 auto; }
+  .copyright { flex: 1 1 100%; padding: 13px 16px 14px 17px; }
   .footer-note { flex: 1 1 100%; }
 
   .mobile-bar { display: none; }
