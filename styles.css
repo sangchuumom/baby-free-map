@@ -141,12 +141,21 @@ img, svg { display: block; }
     var(--butter-soft);
   border-bottom: 1px solid #f1e2b4;
 }
-.hero-in { padding: 22px 16px 20px; }
+.hero-in { padding: 16px 16px 16px; }
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+.hero-visit { display: inline-flex; }
+.topbar .visit-count { display: none; }
 .hero-kicker {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin: 0 0 10px;
+  margin: 0;
   padding: 4px 11px;
   border-radius: 999px;
   background: #fff;
@@ -160,7 +169,7 @@ img, svg { display: block; }
   margin: 0;
   font-family: var(--font-title);
   font-weight: 400;
-  font-size: clamp(27px, 7.4vw, 44px);
+  font-size: clamp(25px, 7vw, 44px);
   line-height: 1.16;
   letter-spacing: -.01em;
 }
@@ -171,17 +180,12 @@ img, svg { display: block; }
   background: linear-gradient(transparent 62%, #cfe6dc 62%);
 }
 .hero-desc {
-  margin: 12px 0 0;
-  font-size: 14.5px;
+  margin: 9px 0 0;
+  font-size: 13.5px;
   color: var(--ink-soft);
   max-width: 560px;
 }
-.hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
+.hero-links { display: none; }
 .hero-pill-link {
   display: inline-flex;
   align-items: center;
@@ -201,8 +205,7 @@ img, svg { display: block; }
 
 /* ───────── controls ───────── */
 .controls {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 1100;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
@@ -851,9 +854,12 @@ body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 
 /* ───────── desktop ───────── */
 @media (min-width: 900px) {
+  .topbar .visit-count { display: inline-flex; }
+  .hero-visit { display: none; }
   .topbar-in { padding: 12px 24px; }
   .brand-title { font-size: 19px; }
-  .hero-in { padding: 30px 24px 26px; }
+  .hero-in { padding: 28px 24px 24px; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .hero-desc { font-size: 15.5px; }
   .controls-in { padding: 0 24px; }
   .controls { padding: 12px 0 10px; }
@@ -863,7 +869,7 @@ body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 
   .map-wrap { padding: 0 24px; }
   #map {
-    height: clamp(480px, calc(100dvh - 300px), 760px);
+    height: clamp(480px, calc(100dvh - 120px), 820px);
     border-radius: 20px;
     border: 1px solid var(--line);
     box-shadow: var(--shadow-sm);
@@ -886,7 +892,7 @@ body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .sheet {
     left: auto;
     right: 24px;
-    top: 84px;
+    top: 20px;
     bottom: 24px;
     width: 408px;
     max-height: none;

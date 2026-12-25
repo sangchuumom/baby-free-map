@@ -33,6 +33,7 @@
 
   var els = {
     visitCount: $("visitCount"),
+    visitCountHero: $("visitCountHero"),
     heroTotal: $("heroTotal"),
     searchInput: $("searchInput"),
     btnMapView: $("btnMapView"),
@@ -81,7 +82,9 @@
     return n;
   }
   function updateVisitCount() {
-    els.visitCount.textContent = "다녀온 곳 " + visitedCount() + "/" + PLACES.length;
+    var txt = "다녀온 곳 " + visitedCount() + "/" + PLACES.length;
+    if (els.visitCount) els.visitCount.textContent = txt;
+    if (els.visitCountHero) els.visitCountHero.textContent = txt;
   }
 
   function naverSearchUrl(q) { return "https://map.naver.com/p/search/" + encodeURIComponent(q); }
@@ -250,10 +253,9 @@
     });
     map.setMaxBounds(L.latLngBounds([[31.2, 122.0], [40.6, 133.8]]));
 
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd",
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
     }).addTo(map);
 
     markerLayer = L.layerGroup().addTo(map);
@@ -285,9 +287,31 @@
         keyboard: true,
         riseOnHover: true
       });
-      marker.on("click", function () { selectPlace(p.id); });
+      marker.on("click", function () { handleMarkerClick(p); });
       markers[p.id] = { marker: marker, place: p };
     });
+  }
+
+  function overlappingPins(p) {
+    if (!map || !markerLayer) return 0;
+    var pt = map.latLngToContainerPoint([p.lat, p.lng]);
+    var n = 0;
+    markerLayer.eachLayer(function (m) {
+      var ll = m.getLatLng();
+      if (Math.abs(ll.lat - p.lat) < 1e-9 && Math.abs(ll.lng - p.lng) < 1e-9) return;
+      if (pt.distanceTo(map.latLngToContainerPoint(ll)) < 30) n++;
+    });
+    return n;
+  }
+
+  function handleMarkerClick(p) {
+    if (overlappingPins(p) > 0) {
+      // 핀이 겹쳐 있을 때는 잘못 누르지 않도록 먼저 확대
+      focusPlaceOnMap(p, Math.min(map.getZoom() + 2, 15));
+      toast("핀이 겹쳐 있어 확대했어요. 한 번 더 눌러 주세요.");
+      return;
+    }
+    selectPlace(p.id);
   }
 
   function refreshMarkerIcons() {
@@ -331,9 +355,9 @@
     });
   }
 
-  function focusPlaceOnMap(p) {
+  function focusPlaceOnMap(p, zoomOverride) {
     if (!map) return;
-    var z = Math.max(map.getZoom(), 11);
+    var z = zoomOverride || Math.max(map.getZoom(), 11);
     var pt = map.project([p.lat, p.lng], z);
     var wide = window.innerWidth >= 900;
     if (wide) {
@@ -396,7 +420,7 @@
     if (opts.singleZoom && list.length === 1 && state.view === "map") {
       if (map) map.setView([list[0].lat, list[0].lng], 12, { animate: true });
     }
-    if (opts.fit) fitToList(list, { animate: opts.animate !== false, maxZoom: 11 });
+    if (opts.fit && state.view === "map") fitToList(list, { animate: opts.animate !== false, maxZoom: state.region === "전국" ? 7 : 13 });
     if (state.view === "map" && map) {
       setTimeout(function () { map.invalidateSize(); }, 60);
     }
@@ -431,7 +455,10 @@
     els.btnMapView.setAttribute("aria-selected", isMap ? "true" : "false");
     els.btnListView.setAttribute("aria-selected", isMap ? "false" : "true");
     if (isMap && map) {
-      setTimeout(function () { map.invalidateSize(); }, 60);
+      setTimeout(function () {
+        map.invalidateSize();
+        fitToList(filtered(), { animate: false, maxZoom: state.region === "전국" ? 7 : 13 });
+      }, 70);
     }
   }
 
@@ -500,7 +527,7 @@
         "</div>" +
       "</section>" +
 
-      '<p class="checked">🕒 방문 전 확인일 ' + esc(checked) + " · 요금·운영은 바뀔 수 있어요</p>" +
+      '<p class="checked">🕒 ' + esc(checked) + " 확인 · 방문 전 공식 홈페이지에서 최신 요금·운영을 확인해 주세요</p>" +
 
       '<aside class="blog-cta">' +
         "<p>아기랑 다녀온 육아 꿀팁·지원금 정보는 상추맘 블로그에서 확인해요 →</p>" +
@@ -701,9 +728,17 @@
       // 레이아웃이 잡힌 뒤 fit
       setTimeout(function () {
         map.invalidateSize();
-        fitToList(list, { animate: false, maxZoom: initialRegion === "전국" ? 7 : 11 });
+        fitToList(list, { animate: false, maxZoom: initialRegion === "전국" ? 7 : 13 });
       }, 80);
     }
+
+    // 테스트·디버그용 핸들 (화면에는 노출되지 않음)
+    window.__babyFreeMap = {
+      getMap: function () { return map; },
+      state: state,
+      places: PLACES,
+      filtered: filtered
+    };
   }
 
   if (document.readyState === "loading") {
