@@ -53,7 +53,6 @@
     sheetBody: $("sheetBody"),
     sheetBackdrop: $("sheetBackdrop"),
     toast: $("toast"),
-    btnCopyBar: $("btnCopyBar"),
     btnShareFooter: $("btnShareFooter"),
     btnCopyFooter: $("btnCopyFooter")
   };
@@ -692,9 +691,8 @@
       if (e.key === "Escape") closeSheet();
     });
 
-    els.btnCopyBar.addEventListener("click", copyShareLink);
-    els.btnCopyFooter.addEventListener("click", copyShareLink);
-    els.btnShareFooter.addEventListener("click", shareMap);
+    if (els.btnCopyFooter) els.btnCopyFooter.addEventListener("click", copyShareLink);
+    if (els.btnShareFooter) els.btnShareFooter.addEventListener("click", shareMap);
 
     // 화면 폭이 바뀌면(데스크톱↔모바일) 배경/포커스 정리
     window.addEventListener("resize", function () {
