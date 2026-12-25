@@ -4,7 +4,7 @@
 
   var META = window.BABY_FREE_META;
   var PLACES = window.BABY_FREE_PLACES || [];
-  var TYPE_COLOR = { "실내": "#2F6F5E", "야외": "#E07A5F", "실내+야외": "#457B9D" };
+  var TYPE_COLOR = { "실내": "#C97B89", "야외": "#D99371", "실내+야외": "#9B7E91" };
   var TYPE_CLASS = { "실내": "t-indoor", "야외": "t-outdoor", "실내+야외": "t-both" };
   var FAC_LABELS = [
     { key: "nursing", label: "수유실", short: "수유실" },
@@ -65,7 +65,7 @@
   }
   function won(n) { return Number(n || 0).toLocaleString("ko-KR"); }
   function typeClass(t) { return TYPE_CLASS[t] || "t-both"; }
-  function typeColor(t) { return TYPE_COLOR[t] || "#2F6F5E"; }
+  function typeColor(t) { return TYPE_COLOR[t] || "#C97B89"; }
 
   function isVisited(id) {
     try { return localStorage.getItem(VISIT_PREFIX + id) === "1"; } catch (e) { return false; }
@@ -239,7 +239,7 @@
 
   function initMap() {
     if (typeof L === "undefined") {
-      $("map").innerHTML = '<div style="padding:24px;font-size:14px;color:#5f6c63">지도를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>';
+      $("map").innerHTML = '<div style="padding:24px;font-size:14px;color:#7b6968">지도를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>';
       return;
     }
     map = L.map("map", {
@@ -265,9 +265,9 @@
     legendControl.onAdd = function () {
       var div = L.DomUtil.create("div", "map-legend");
       div.innerHTML =
-        '<span><i style="background:#2F6F5E"></i>실내</span>' +
-        '<span><i style="background:#E07A5F"></i>야외</span>' +
-        '<span><i style="background:#457B9D"></i>실내+야외</span>';
+        '<span><i style="background:#C97B89"></i>실내</span>' +
+        '<span><i style="background:#D99371"></i>야외</span>' +
+        '<span><i style="background:#9B7E91"></i>실내+야외</span>';
       L.DomEvent.disableClickPropagation(div);
       return div;
     };
