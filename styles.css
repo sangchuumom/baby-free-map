@@ -152,7 +152,8 @@ img, svg { display: block; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   margin: 0 0 10px;
 }
 .hero-visit { display: inline-flex; }
@@ -169,8 +170,27 @@ img, svg { display: block; }
   font-size: 12.5px;
   font-weight: 700;
   color: var(--ink-soft);
+  white-space: nowrap;
+  max-width: 100%;
 }
-.hero-kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--peach); }
+.hero-kicker .dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--peach); }
+.hero-by {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--muted);
+}
+.hero-by::before {
+  content: "";
+  width: 1px;
+  height: 10px;
+  margin-right: 3px;
+  background: var(--line-strong);
+}
+.hero-by b { font-weight: 800; letter-spacing: 0; color: var(--rose-deep); }
 .hero h1 {
   margin: 0;
   font-family: var(--font-title);
