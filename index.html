@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>36개월 미만 무료입장 · 전국 아이랑 갈 곳</title>
-  <meta name="description" content="36개월 미만이면 무료입장인 전국 아이랑 갈 곳을 지도 핀으로 찾아보세요. 무료 조건·보호자 요금·수유실·기저귀 교환대·유모차 대여까지 한눈에.">
+  <title>이번 주말 어디 가지? · 36개월 미만 아기 무료입장 가능한 곳</title>
+  <meta name="description" content="이번 주말 어디 가지? 36개월 미만 아기 무료입장 가능한 전국 69곳을 지도 핀으로 찾아보세요. 무료 조건·보호자 요금·수유실·기저귀 교환대·유모차 대여까지 한눈에.">
   <meta name="theme-color" content="#faf6f2">
-  <meta property="og:title" content="36개월 미만 무료입장 · 전국 아이랑 갈 곳">
-  <meta property="og:description" content="지도 핀을 누르면 무료 조건·보호자 요금·유아시설까지 한 번에. 다녀온 곳은 체크해서 남겨 두세요.">
+  <meta property="og:title" content="이번 주말 어디 가지? 36개월 미만 아기 무료입장 가능한 곳">
+  <meta property="og:description" content="전국 69곳의 무료 조건·보호자 요금·유아시설을 지도 핀으로 한 번에. 다녀온 곳은 체크해서 남겨 두세요.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C97B89'/%3E%3Cpath d='M32 12c-8.8 0-16 7.2-16 16 0 11 16 24 16 24s16-13 16-24c0-8.8-7.2-16-16-16z' fill='%23fff'/%3E%3Ccircle cx='32' cy='28' r='6' fill='%23C97B89'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
@@ -42,13 +42,16 @@
     <section class="hero" aria-label="소개">
       <div class="hero-in">
         <div class="hero-top">
-          <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>박사엄마 · 상추맘의 무료나눔</p>
+          <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>전국 나들이 지도</p>
           <span class="visit-count hero-visit" id="visitCountHero" aria-live="polite">다녀온 곳 0/0</span>
         </div>
-        <h1>36개월 미만이면 무료인<br>전국 아이랑 갈 곳 <em id="heroTotal">24</em>곳</h1>
-        <p class="hero-desc">지도 핀을 누르면 무료 조건·보호자 요금·수유실·기저귀 교환대·유모차 대여까지 한 번에 보여요. 다녀온 곳은 체크해서 남겨 두세요.</p>
+        <h1 class="hero-title">
+          <span class="hero-line hero-line-1">이번 주말 어디 가지?</span>
+          <span class="hero-line hero-line-2"><em>36개월 미만</em> <span class="hero-line-2b">아기 무료입장 가능한 곳</span></span>
+        </h1>
+        <p class="hero-desc">전국 <span id="heroDescTotal">69</span>곳의 무료 조건·보호자 요금·유아시설을 모았어요. 다녀온 곳은 체크해서 남겨 두세요.</p>
         <div class="hero-links">
-          <a class="hero-pill-link" href="https://blog.naver.com/wid0013" target="_blank" rel="noopener">아기랑 다녀온 육아 꿀팁·지원금 정보 <span>→</span> 상추맘 블로그</a>
+          <a class="hero-pill-link" href="https://blog.naver.com/wid0013" target="_blank" rel="noopener">다녀온 후기·육아 팁은 블로그에 모아뒀어요 <span>→</span></a>
         </div>
       </div>
     </section>
@@ -77,7 +80,7 @@
         </div>
 
         <div class="result-row">
-          <p class="result-count" id="resultCount" aria-live="polite"><b>24</b>곳 · 전국</p>
+          <p class="result-count" id="resultCount" aria-live="polite"><b>69</b>곳 · 전국</p>
           <button class="link-btn" id="resetFilters" type="button" hidden>필터 초기화</button>
         </div>
       </div>
@@ -110,12 +113,12 @@
           이 지도의 무료 조건·요금·유아시설 정보는 2026-12-25 기준 각 장소 공식 홈페이지와 공식 안내에서 확인한 내용이며, 현장 사정에 따라 달라질 수 있어요. 확인되지 않은 유아시설은 “공식 안내 미확인”으로 표시했어요.
         </p>
         <div class="footer-actions">
-          <a class="btn btn-solid" href="https://blog.naver.com/wid0013" target="_blank" rel="noopener">블로그 바로가기</a>
+          <a class="btn btn-solid" href="https://blog.naver.com/wid0013" target="_blank" rel="noopener">블로그 보기</a>
           <button class="btn btn-ghost" id="btnShareFooter" type="button">친구에게 이 지도 공유하기</button>
           <button class="btn btn-ghost" id="btnCopyFooter" type="button">공유 링크 복사</button>
         </div>
         <p class="footer-note">
-          만든 사람 · 박사엄마 상추맘 &nbsp;|&nbsp; 지도 데이터 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors<br>
+          지도 데이터 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors<br>
           다녀온 곳 체크는 이 브라우저에만 저장돼요(서버 전송 없음).
         </p>
       </div>
@@ -134,7 +137,7 @@
     <button class="bar-btn primary" id="btnCopyBar" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.5-1.5"/></svg>공유 링크 복사
     </button>
-    <a class="bar-btn" href="https://blog.naver.com/wid0013" target="_blank" rel="noopener">블로그 바로가기</a>
+    <a class="bar-btn" href="https://blog.naver.com/wid0013" target="_blank" rel="noopener">블로그 보기</a>
   </nav>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>

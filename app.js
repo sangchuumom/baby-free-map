@@ -35,6 +35,7 @@
     visitCount: $("visitCount"),
     visitCountHero: $("visitCountHero"),
     heroTotal: $("heroTotal"),
+    heroDescTotal: $("heroDescTotal"),
     searchInput: $("searchInput"),
     btnMapView: $("btnMapView"),
     btnListView: $("btnListView"),
@@ -530,8 +531,8 @@
       '<p class="checked">🕒 ' + esc(checked) + " 확인 · 방문 전 공식 홈페이지에서 최신 요금·운영을 확인해 주세요</p>" +
 
       '<aside class="blog-cta">' +
-        "<p>아기랑 다녀온 육아 꿀팁·지원금 정보는 상추맘 블로그에서 확인해요 →</p>" +
-        '<a href="' + esc(META.blogUrl) + '" target="_blank" rel="noopener">상추맘 블로그 가기</a>' +
+        "<p>다녀온 후기·육아 팁은 블로그에 모아뒀어요 →</p>" +
+        '<a href="' + esc(META.blogUrl) + '" target="_blank" rel="noopener">블로그에서 더 보기</a>' +
       "</aside>"
     );
   }
@@ -631,7 +632,7 @@
     if (navigator.share) {
       navigator.share({
         title: META.title,
-        text: "36개월 미만이면 무료입장인 전국 아이랑 갈 곳 지도",
+        text: "이번 주말 어디 가지? 36개월 미만 아기 무료입장 가능한 전국 지도",
         url: url
       }).catch(function (err) {
         if (err && err.name === "AbortError") return;
@@ -705,7 +706,8 @@
 
   /* ───────── init ───────── */
   function init() {
-    els.heroTotal.textContent = String(PLACES.length);
+    if (els.heroTotal) els.heroTotal.textContent = String(PLACES.length);
+    if (els.heroDescTotal) els.heroDescTotal.textContent = String(PLACES.length);
     updateVisitCount();
 
     buildChips();
